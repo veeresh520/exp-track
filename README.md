@@ -5,7 +5,7 @@ A smart expense tracker web app, built with plain HTML, CSS and JavaScript.
 ## Features
 Animated opening screen, login and demo account, dashboard, charts and heatmap, transactions with search and CSV export,
 budgets, savings goals, cards, bills, bill splitting, EMI calculator, rewards,
-receipt and voice entry flows, dark and light themes, privacy blur, Ctrl+K quick jump.
+receipt and voice entry flows, five colour themes, privacy blur, Ctrl+K quick jump.
 
 ## Run
 Open `index.html` in a browser.

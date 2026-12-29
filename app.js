@@ -72,7 +72,7 @@ function areaChart(data) {
   const max = Math.max(...data, 1);
   const pts = data.map((v, i) => `${(i / (data.length - 1) * 600).toFixed(1)},${(190 - v / max * 170).toFixed(1)}`).join(' ');
   return `<svg viewBox="0 0 600 200">
-    <polygon points="0,200 ${pts} 600,200" fill="#0f766e" fill-opacity=".1"/><polyline class="line" points="${pts}" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+    <polygon points="0,200 ${pts} 600,200" fill="var(--a)" fill-opacity=".12"/><polyline class="line" points="${pts}" fill="none" stroke="var(--a)" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 }
 function barChart(labels, data) {
   const max = Math.max(...data, 1), w = 600 / data.length;
@@ -257,7 +257,23 @@ $('#nav').innerHTML = Object.entries(VIEWS).map(([n, [i]]) => `<button data-page
 $('#cmdBtn').onclick = palette;
 $('#addBtn').onclick = () => addForm();
 $('#privacy').onclick = () => document.body.classList.toggle('blur');
-$('#theme').onclick = () => document.body.classList.toggle('dark');
+const THEMES = {light:['Light','#0f766e','#fff'], dark:['Dark','#2a9d8f','#171b1f'], midnight:['Midnight Blue','#4f7cff','#121a30'], purple:['Royal Purple','#8b5cf6','#1c1729'], rose:['Rose','#be3455','#fff']};
+const showMenu = on => { $('#themeMenu').hidden = !on; $('#theme').setAttribute('aria-expanded', on); };
+function setTheme(name) {
+  if (!Object.hasOwn(THEMES, name)) name = 'light';
+  document.body.dataset.theme = name;
+  $('#themeMenu').innerHTML = Object.entries(THEMES).map(([k, [label, a, bg]]) => `<button data-theme-pick="${k}" class="${k === name ? 'on' : ''}"><i style="background:linear-gradient(135deg,${a} 50%,${bg} 50%)"></i>${label}</button>`).join('');
+  try { localStorage.setItem('exptrack-theme', name); } catch {}
+}
+let saved; try { saved = localStorage.getItem('exptrack-theme'); } catch {}
+setTheme(saved);
+$('#theme').onclick = () => showMenu($('#themeMenu').hidden);
+document.addEventListener('click', e => {
+  const pick = e.target.closest('[data-theme-pick]');
+  if (pick) setTheme(pick.dataset.themePick);
+  if (pick || !e.target.closest('.theme')) showMenu(false);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') showMenu(false); });
 const notes = () => [
   ...S.subs.filter(s => s[3] <= 7).map(s => `${s[0]} is due in ${s[3]} days`),
   ...byCat().filter(([c, v]) => v > S.budgets[c] * .7).map(([c]) => `Check your ${c} budget`),

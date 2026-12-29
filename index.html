@@ -55,7 +55,10 @@
       <div class="tools">
         <button class="icon" id="cmdBtn" title="Search (Ctrl+K)" data-icon="search"></button>
         <button class="icon" id="privacy" title="Hide amounts" data-icon="eye"></button>
-        <button class="icon" id="theme" title="Theme" data-icon="moon"></button>
+        <div class="theme">
+          <button class="icon" id="theme" title="Theme" aria-haspopup="true" aria-expanded="false" data-icon="moon"></button>
+          <div id="themeMenu" hidden></div>
+        </div>
         <button class="icon" id="bell" title="Notifications" data-icon="bell"><em></em></button>
         <button class="icon" id="logout" title="Log out" data-icon="logout"></button>
         <button class="btn" id="addBtn">+ Add</button>
