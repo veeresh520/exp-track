@@ -9,18 +9,39 @@
 <body>
 
 <div id="splash">
-  <div class="logo-orb"><span>₹</span></div>
+  <div class="mark">
+    <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><circle class="arc" cx="50" cy="50" r="46"/></svg>
+    <span>₹</span>
+  </div>
   <h1>ExpTrack</h1>
-  <p id="splashText">Starting up…</p>
-  <div class="bar"><b id="splashBar"></b></div>
+  <p>Smart money, beautifully tracked</p>
+  <div class="loadline"><b></b></div>
 </div>
 
-<section id="landing">
-  <div class="pill">Smart money, beautifully tracked</div>
-  <h1>Every rupee.<br><span class="grad">Under control.</span></h1>
-  <p>Track spending, plan budgets, grow savings and see where your money goes, all in one place.</p>
-  <button class="btn big" id="enter">Open Dashboard →</button>
-  <div class="hero-card tilt"><small>Total balance</small><strong id="heroBal">₹0</strong><span>•••• •••• •••• 5204</span></div>
+<section id="auth" hidden>
+  <div class="auth-frame">
+    <div class="auth-show">
+      <div class="brand"><b>₹</b><span>ExpTrack</span></div>
+      <h1>Every rupee.<br><span class="grad">Under control.</span></h1>
+      <p>Track spending, plan budgets, grow savings and see where your money goes, all in one place.</p>
+      <div class="hero-card tilt"><small>Total balance</small><strong id="heroBal">₹0</strong><span>•••• •••• •••• 5204</span></div>
+    </div>
+    <div class="auth-form">
+      <h2>Welcome</h2>
+      <p class="mute">Sign in with any username and password. No sign-up needed.</p>
+      <form id="loginForm">
+        <label for="user">Username</label>
+        <input class="field" id="user" name="user" required maxlength="24" pattern=".*\S.*" autocomplete="username" placeholder="Enter a username">
+        <label for="pass">Password</label>
+        <input class="field" id="pass" name="pass" type="password" required autocomplete="current-password" placeholder="Enter a password">
+        <button class="btn big">Sign in</button>
+      </form>
+      <div class="or"><span>or</span></div>
+      <button class="btn big ghost" id="demo">Try the demo account</button>
+      <small class="mute">The demo comes filled with sample data.</small>
+    </div>
+  </div>
+  <footer>Made by VIRESH R</footer>
 </section>
 
 <div id="app" hidden>
@@ -35,7 +56,8 @@
         <button class="icon" id="cmdBtn" title="Search (Ctrl+K)" data-icon="search"></button>
         <button class="icon" id="privacy" title="Hide amounts" data-icon="eye"></button>
         <button class="icon" id="theme" title="Theme" data-icon="moon"></button>
-        <button class="icon" id="bell" title="Notifications" data-icon="bell"><em>3</em></button>
+        <button class="icon" id="bell" title="Notifications" data-icon="bell"><em></em></button>
+        <button class="icon" id="logout" title="Log out" data-icon="logout"></button>
         <button class="btn" id="addBtn">+ Add</button>
       </div>
     </header>
