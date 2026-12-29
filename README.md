@@ -12,5 +12,3 @@ Open `index.html` in a browser.
 
 Sign in with any username and password, or try the demo account. Login is for demonstration only: the
 password is not checked or stored, and each username's data stays in that browser.
-
-Made by VIRESH R
