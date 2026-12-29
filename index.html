@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExpTrack — Smart Money Dashboard</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+
+<div id="splash">
+  <div class="logo-orb"><span>₹</span></div>
+  <h1>ExpTrack</h1>
+  <p id="splashText">Starting up…</p>
+  <div class="bar"><b id="splashBar"></b></div>
+</div>
+
+<section id="landing">
+  <div class="pill">✨ Smart money, beautifully tracked</div>
+  <h1>Every rupee.<br><span class="grad">Under control.</span></h1>
+  <p>Track spending, plan budgets, grow savings and see where your money goes, all in one place.</p>
+  <button class="btn big" id="enter">Open Dashboard →</button>
+  <div class="hero-card tilt"><small>Total balance</small><strong id="heroBal">₹0</strong><span>•••• •••• •••• 5204</span></div>
+</section>
+
+<div id="app" hidden>
+  <aside>
+    <div class="brand"><b>₹</b><span>ExpTrack</span></div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <header>
+      <div><h2 id="title">Dashboard</h2><small id="greet"></small></div>
+      <div class="tools">
+        <button class="icon" id="cmdBtn" title="Search (Ctrl+K)">🔍</button>
+        <button class="icon" id="privacy" title="Hide amounts">👁️</button>
+        <button class="icon" id="theme" title="Theme">🌓</button>
+        <button class="icon" id="bell" title="Notifications">🔔<em>3</em></button>
+        <button class="btn" id="addBtn">＋ Add</button>
+      </div>
+    </header>
+    <div id="view"></div>
+    <footer>Made by VIRESH R</footer>
+  </main>
+</div>
+
+<div id="modal" class="overlay" hidden><div class="box" id="modalBox"></div></div>
+<div id="toasts"></div>
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>
