@@ -109,15 +109,6 @@ svg{width:100%;height:auto;display:block}
 .dots{animation:blink 1s infinite}
 @keyframes blink{50%{opacity:.2}}
 #confetti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60}
-@media(max-width:780px){
-  #app{display:block}
-  aside{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:20;padding:8px;background:var(--bg);border-top:1px solid var(--line)}
-  .brand{display:none}
-  nav{display:flex;overflow-x:auto;gap:4px}
-  nav button{width:auto;font-size:13px}
-  main{padding-bottom:90px}
-  #toasts{bottom:80px}
-}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 .i{width:20px;height:20px;flex:none;display:block}
 .scan .i{width:64px;height:64px}
@@ -133,3 +124,17 @@ svg{width:100%;height:auto;display:block}
 #themeMenu button.on::after{content:"✓";margin-left:auto;color:var(--a);font-weight:700}
 #themeMenu i{width:18px;height:18px;border-radius:50%;border:1px solid #8886}
 @media(max-width:780px){#themeMenu{right:auto;left:50%;translate:-50% 0}}
+.heading{display:flex;align-items:center;gap:12px}
+#menuBtn,#shade{display:none}
+@media(max-width:780px){
+  #app{display:block;animation:none}
+  #menuBtn{display:grid;flex:none}
+  #drawer{position:fixed;top:0;bottom:0;left:0;width:min(270px,82vw);height:auto;z-index:22;overscroll-behavior:contain;transform:translateX(-100%);visibility:hidden;transition:transform .3s,visibility .3s}
+  #shade{display:block;position:fixed;inset:0;z-index:21;background:#0007;opacity:0;visibility:hidden;transition:.3s}
+  .menu-open #drawer{transform:none;visibility:visible;box-shadow:0 0 40px #0005}
+  .menu-open #shade{opacity:1;visibility:visible}
+  .tools{gap:6px;flex-wrap:nowrap}
+  .tools .icon{width:40px;height:40px}
+  #addBtn{padding:0 14px;height:40px;white-space:nowrap}
+  #themeMenu{left:-86px;translate:none}
+}

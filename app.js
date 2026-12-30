@@ -1,6 +1,6 @@
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const ICONS = {home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',target:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z',flag:'M5 21V4M5 4h13l-3 4 3 4H5',card:'M3 6h18v12H3zM3 10h18',bell:'M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M16 3a4 4 0 010 8M18 15a7 7 0 014 6',calc:'M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',award:'M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 14L7 22l5-3 5 3-1.500-8',logout:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z',moon:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',wallet:'M3 7h16a2 2 0 012 2v10H3zM3 7V5h14v2M16 14h.01',down:'M12 3v12M7 10l5 5 5-5M4 21h16',up:'M12 15V3M7 8l5-5 5 5M4 21h16',activity:'M3 12h4l3-8 4 16 3-8h4',food:'M7 3v18M4 3v5a3 3 0 006 0V3M17 21V3c-3 2-4 6-3 11h3',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 10V6a3 3 0 016 0v4',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',book:'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 21V5',film:'M4 4h16v16H4zM8 4v16M16 4v16M4 12h16',health:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',laptop:'M5 5h14v11H5zM2 20h20',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',music:'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',tv:'M3 7h18v13H3zM8 3l4 4 4-4',cloud:'M7 18a5 5 0 110-10 6 6 0 0111 2 4 4 0 010 8z',wifi:'M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M9 17a4 4 0 016 0M12 20h.01',camera:'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z',mic:'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',bank:'M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18',receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'};
+const ICONS = {menu:'M4 6h16M4 12h16M4 18h16',home:'M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6',list:'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',target:'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z',flag:'M5 21V4M5 4h13l-3 4 3 4H5',card:'M3 6h18v12H3zM3 10h18',bell:'M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21a7 7 0 0114 0M16 3a4 4 0 010 8M18 15a7 7 0 014 6',calc:'M5 3h14v18H5zM8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01',award:'M12 15a6 6 0 100-12 6 6 0 000 12zM8.5 14L7 22l5-3 5 3-1.500-8',logout:'M10 4H5v16h5M15 8l4 4-4 4M19 12H9',search:'M11 18a7 7 0 100-14 7 7 0 000 14zM20 20l-4-4',eye:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7zM12 15a3 3 0 100-6 3 3 0 000 6z',moon:'M20 14A8 8 0 1110 4a7 7 0 0010 10z',wallet:'M3 7h16a2 2 0 012 2v10H3zM3 7V5h14v2M16 14h.01',down:'M12 3v12M7 10l5 5 5-5M4 21h16',up:'M12 15V3M7 8l5-5 5 5M4 21h16',activity:'M3 12h4l3-8 4 16 3-8h4',food:'M7 3v18M4 3v5a3 3 0 006 0V3M17 21V3c-3 2-4 6-3 11h3',bus:'M5 4h14v13H5zM5 11h14M8 17v3M16 17v3M8 14h.01M16 14h.01',bag:'M5 8h14l1 13H4zM9 10V6a3 3 0 016 0v4',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',book:'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zM4 21V5',film:'M4 4h16v16H4zM8 4v16M16 4v16M4 12h16',health:'M9 3h6v6h6v6h-6v6H9v-6H3V9h6z',laptop:'M5 5h14v11H5zM2 20h20',shield:'M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z',music:'M9 18V5l11-2v13M9 18a3 3 0 11-6 0 3 3 0 016 0zM20 16a3 3 0 11-6 0 3 3 0 016 0z',tv:'M3 7h18v13H3zM8 3l4 4 4-4',cloud:'M7 18a5 5 0 110-10 6 6 0 0111 2 4 4 0 010 8z',wifi:'M2 9a15 15 0 0120 0M5 13a10 10 0 0114 0M9 17a4 4 0 016 0M12 20h.01',camera:'M3 7h4l2-3h6l2 3h4v13H3zM12 17a4 4 0 100-8 4 4 0 000 8z',mic:'M9 6a3 3 0 016 0v5a3 3 0 01-6 0zM5 11a7 7 0 0014 0M12 18v3',bank:'M3 9l9-6 9 6zM5 10v8M10 10v8M14 10v8M19 10v8M3 21h18',receipt:'M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2zM9 8h6M9 12h6',user:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0'};
 const ic = n => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${ICONS[n] || ICONS.wallet}"/></svg>`;
 const CATS = {Food:'food',Travel:'bus',Shopping:'bag',Bills:'bolt',Study:'book',Fun:'film',Health:'health',Income:'wallet'};
 const COLORS = ['#0f766e','#475569','#b45309','#14b8a6','#94a3b8','#9f1239','#a8a29e'];
@@ -156,7 +156,12 @@ const VIEWS = {
 };
 
 let page = 'Dashboard';
+const drawer = show => {
+  $('#app').classList.toggle('menu-open', show);
+  $('#menuBtn').setAttribute('aria-expanded', show);
+};
 function go(name) {
+  drawer(false);
   page = name;
   $('#title').textContent = name;
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.page === name));
@@ -255,6 +260,9 @@ document.addEventListener('keydown', e => {
 document.querySelectorAll('[data-icon]').forEach(el => el.insertAdjacentHTML('afterbegin', ic(el.dataset.icon)));
 $('#nav').innerHTML = Object.entries(VIEWS).map(([n, [i]]) => `<button data-page="${n}">${ic(i)}${n}</button>`).join('');
 $('#cmdBtn').onclick = palette;
+$('#menuBtn').onclick = () => drawer(true);
+$('#shade').onclick = () => drawer(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') drawer(false); });
 $('#addBtn').onclick = () => addForm();
 $('#privacy').onclick = () => document.body.classList.toggle('blur');
 const THEMES = {light:['Light','#0f766e','#fff'], dark:['Dark','#2a9d8f','#171b1f'], midnight:['Midnight Blue','#4f7cff','#121a30'], purple:['Royal Purple','#8b5cf6','#1c1729'], rose:['Rose','#be3455','#fff']};

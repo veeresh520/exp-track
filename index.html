@@ -44,13 +44,17 @@
 </section>
 
 <div id="app" hidden>
-  <aside>
+  <div id="shade"></div>
+  <aside id="drawer">
     <div class="brand"><b>₹</b><span>ExpTrack</span></div>
     <nav id="nav"></nav>
   </aside>
   <main>
     <header>
-      <div><h2 id="title">Dashboard</h2><small id="greet"></small></div>
+      <div class="heading">
+        <button class="icon" id="menuBtn" title="Menu" aria-controls="drawer" aria-expanded="false" data-icon="menu"></button>
+        <div><h2 id="title">Dashboard</h2><small id="greet"></small></div>
+      </div>
       <div class="tools">
         <button class="icon" id="cmdBtn" title="Search (Ctrl+K)" data-icon="search"></button>
         <button class="icon" id="privacy" title="Hide amounts" data-icon="eye"></button>
